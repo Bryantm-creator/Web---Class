@@ -1,0 +1,47 @@
+
+CREATE DATABASE BD_Torres;
+USE BD_Torres;
+
+CREATE TABLE categoria (
+    id_cate BIGINT AUTO_INCREMENT PRIMARY KEY,
+    descripcion VARCHAR(100) NOT NULL,
+    frecuencia_compra VARCHAR(20) NOT NULL
+);
+
+INSERT INTO categoria (descripcion, frecuencia_compra) VALUES
+('Bebidas', 'Semanal'),
+('Dulces', 'Interdiario'),
+('Abarrotes', 'Por_Stock');
+
+CREATE TABLE productos (
+    id_prod BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nom_prod VARCHAR(120) NOT NULL,
+    id_cate BIGINT NOT NULL,
+    stock_actual INT NOT NULL DEFAULT 0,
+    FOREIGN KEY (id_cate) REFERENCES categoria(id_cate)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE inventario (
+    nro_inventario BIGINT AUTO_INCREMENT PRIMARY KEY,
+    fecha TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    id_prod BIGINT NOT NULL,
+    costo_ingreso DECIMAL(12,2) NOT NULL,
+    motivo_ingreso VARCHAR(255) NOT NULL,
+    FOREIGN KEY (id_prod) REFERENCES productos(id_prod)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+INSERT INTO categoria (descripcion, frecuencia_compra) VALUES
+('Bebidas', 'Semanal'),
+('Dulces', 'Interdiario'),
+('Abarrotes', 'Por_Stock');
+
+
+SELECT * FROM categoria;
+
+
+
+
